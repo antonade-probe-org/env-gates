@@ -1,0 +1,52 @@
+name: chain
+on:
+  push:
+    branches: [chain]
+permissions:
+  contents: read
+jobs:
+  timer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: hold
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.HOLDSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=timer::value present"; else echo "::notice title=timer::value empty"; fi
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: prod
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.PRODSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=first::value present"; else echo "::notice title=first::value empty"; fi
+  late:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: prod
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.PRODSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=late::value present"; else echo "::notice title=late::value empty"; fi
+  serial:
+    strategy:
+      max-parallel: 1
+      matrix:
+        k: [a, b]
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: prod
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.PRODSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=serial ${{ matrix.k }}::value present"; else echo "::notice title=serial ${{ matrix.k }}::value empty"; fi
