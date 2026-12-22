@@ -1,0 +1,10 @@
+name: caller
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/caller.yml']
+permissions:
+  contents: read
+jobs:
+  go:
+    uses: ./.github/workflows/deploy.yml
