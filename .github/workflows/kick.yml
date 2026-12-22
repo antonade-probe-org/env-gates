@@ -1,0 +1,15 @@
+name: kick
+on:
+  push:
+    branches: [kick]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: gh workflow run probe.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
