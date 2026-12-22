@@ -1,0 +1,55 @@
+name: nodep
+on:
+  push:
+    branches: [nodep]
+permissions:
+  contents: read
+jobs:
+  prod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment:
+      name: prod
+      deployment: false
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.PRODSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=prod::value present"; else echo "::notice title=prod::value empty"; fi
+  prot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment:
+      name: prot
+      deployment: false
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.PROTSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=prot::value present"; else echo "::notice title=prot::value empty"; fi
+  sel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment:
+      name: sel
+      deployment: false
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.SELSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=sel::value present"; else echo "::notice title=sel::value empty"; fi
+  hold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment:
+      name: hold
+      deployment: false
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.HOLDSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=hold::value present"; else echo "::notice title=hold::value empty"; fi
