@@ -1,0 +1,14 @@
+name: deploy
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: echo "::notice title=deploy::owner's deploy steps ran for $GITHUB_ACTOR on $GITHUB_EVENT_NAME, job file $JOBREF"
+        env:
+          JOBREF: ${{ job.workflow_ref }}
