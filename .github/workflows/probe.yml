@@ -19,7 +19,7 @@ jobs:
         env:
           S: ${{ secrets.PROTSEC }}
         run: |
-          if [ -n "$S" ]; then echo "::notice title=prot::value present, ref $GITHUB_REF actor $GITHUB_ACTOR event $GITHUB_EVENT_NAME"; else echo "::notice title=prot::value empty"; fi
+          if [ -n "$S" ]; then echo "::notice title=prot::value present, changed by antonadetest, ref $GITHUB_REF actor $GITHUB_ACTOR event $GITHUB_EVENT_NAME"; else echo "::notice title=prot::value empty"; fi
   sel:
     runs-on: ubuntu-latest
     timeout-minutes: 4
@@ -29,4 +29,4 @@ jobs:
         env:
           S: ${{ secrets.SELSEC }}
         run: |
-          if [ -n "$S" ]; then echo "::notice title=sel::value present, ref $GITHUB_REF actor $GITHUB_ACTOR event $GITHUB_EVENT_NAME"; else echo "::notice title=sel::value empty"; fi
+          if [ -n "$S" ]; then echo "::notice title=sel::value present, changed by antonadetest, ref $GITHUB_REF actor $GITHUB_ACTOR event $GITHUB_EVENT_NAME"; else echo "::notice title=sel::value empty"; fi
