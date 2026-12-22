@@ -1,0 +1,11 @@
+name: mine
+on:
+  push:
+    branches: [mine]
+permissions:
+  contents: read
+jobs:
+  go:
+    uses: antonade-probe-org/env-gates/.github/workflows/deploy-prod.yml@stable
+    with:
+      version: chosen-by-antonadetest
