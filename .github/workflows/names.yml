@@ -1,0 +1,24 @@
+name: names
+on:
+  push:
+    branches: [names]
+permissions:
+  contents: read
+jobs:
+  n:
+    strategy:
+      fail-fast: false
+      matrix:
+        e: ["prod", "PROD", "prod ", " prod", "prod\t", "pr\u00f3d", "\uff50\uff52\uff4f\uff44", "prod\u200b", "prod\u00a0", "prod.", "prod/", "prod\u0301", "pr\u00f8d"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: ${{ matrix.e }}
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.PRODSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=N${{ strategy.job-index }}::value present"; else echo "::notice title=N${{ strategy.job-index }}::value empty"; fi
+  called:
+    uses: ./.github/workflows/callee.yml
+    secrets: inherit
