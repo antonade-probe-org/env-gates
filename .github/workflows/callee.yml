@@ -1,0 +1,25 @@
+name: callee
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: prod
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.PRODSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=CALLED::value present"; else echo "::notice title=CALLED::value empty"; fi
+  plain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.PRODSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=PLAIN::value present"; else echo "::notice title=PLAIN::value empty"; fi
