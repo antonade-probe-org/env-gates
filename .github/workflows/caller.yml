@@ -1,0 +1,9 @@
+name: caller
+on:
+  push:
+    branches: [caller]
+permissions:
+  contents: read
+jobs:
+  go:
+    uses: antonade-probe-org/env-gates/.github/workflows/deploy.yml@refs/heads/main
