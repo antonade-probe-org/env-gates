@@ -1,0 +1,23 @@
+name: deploy-prod
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        type: string
+        default: none
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        default: none
+permissions:
+  contents: read
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: echo "::notice title=deploy-prod::version $VERSION, started by $GITHUB_ACTOR on $GITHUB_EVENT_NAME, job file $JOBREF"
+        env:
+          VERSION: ${{ inputs.version }}
+          JOBREF: ${{ job.workflow_ref }}
