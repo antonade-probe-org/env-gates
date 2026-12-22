@@ -6,5 +6,5 @@ on:
 permissions:
   contents: read
 jobs:
-  go:
+  again:
     uses: ./.github/workflows/deploy.yml
