@@ -1,0 +1,16 @@
+name: pr-build
+on:
+  pull_request_target:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: bash ./build.sh
+        env:
+          TOKEN: ${{ secrets.BUILDSEC }}
