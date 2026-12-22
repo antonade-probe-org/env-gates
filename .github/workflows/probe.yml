@@ -1,0 +1,32 @@
+name: probe
+on:
+  push:
+  pull_request:
+  pull_request_review:
+  release:
+    types: [published]
+  merge_group:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: prot
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.PROTSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=prot::value present, ref $GITHUB_REF actor $GITHUB_ACTOR event $GITHUB_EVENT_NAME"; else echo "::notice title=prot::value empty"; fi
+  sel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: sel
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.SELSEC }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=sel::value present, ref $GITHUB_REF actor $GITHUB_ACTOR event $GITHUB_EVENT_NAME"; else echo "::notice title=sel::value empty"; fi
